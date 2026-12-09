@@ -2,10 +2,8 @@ import logging
 from datetime import timedelta
 
 from homeassistant.components.sensor import SensorEntity, SensorStateClass
-from homeassistant.const import (ATTR_IDENTIFIERS, ATTR_MANUFACTURER,
-                                 ATTR_MODEL, ATTR_NAME)
 from homeassistant.core import callback
-from homeassistant.helpers.device_registry import DeviceEntryType
+from homeassistant.helpers.device_registry import DeviceEntryType, DeviceInfo
 from homeassistant.helpers.update_coordinator import CoordinatorEntity
 from homeassistant.util.dt import utcnow
 
@@ -60,13 +58,13 @@ class PollenflugSensorEntity(CoordinatorEntity[PollenflugCoordinator], SensorEnt
         self._attr_unique_id = f"{DOMAIN}_{pollen_name}_{region_id}"
         self._attr_name = f"Pollenflug {pollen_name} {region_id}"
         self._attr_icon = "mdi:flower-pollen"
-        self._attr_device_info = {
-            ATTR_IDENTIFIERS: {(DOMAIN, region_id)},
-            ATTR_NAME: "Pollenflug-Gefahrenindex",
-            ATTR_MANUFACTURER: source.sender,
-            ATTR_MODEL: source.regions_list[region_id].name,
-            "entry_type": DeviceEntryType.SERVICE,
-        }
+        self._attr_device_info = DeviceInfo(
+            identifiers={(DOMAIN, region_id)},
+            name="Pollenflug-Gefahrenindex",
+            manufacturer=source.sender,
+            model=source.regions_list[region_id].name,
+            entry_type=DeviceEntryType.SERVICE,
+        )
         self._attr_state_class = SensorStateClass.MEASUREMENT
         self._update_from_source()
 
