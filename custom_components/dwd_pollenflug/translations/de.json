@@ -1,0 +1,20 @@
+{
+  "config": {
+    "abort": {
+      "already_configured": "Diese Region ist bereits eingerichtet.",
+      "fetch_failed": "Die Daten konnten nicht vom DWD abgerufen werden."
+    },
+    "step": {
+      "region": {
+        "data": {
+          "region_name": "Region auswählen"
+        }
+      },
+      "subregion": {
+        "data": {
+          "region_name": "Teilregion auswählen"
+        }
+      }
+    }
+  }
+}
